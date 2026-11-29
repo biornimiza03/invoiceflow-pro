@@ -1,0 +1,79 @@
+<style>
+/* InvoiceFlow Pro unified cloud workspace polish.
+   Component-specific CSS from the original pages still takes precedence. */
+:root {
+    --if-ui-ink: #183743;
+    --if-ui-green: #087e64;
+    --if-ui-muted: #718897;
+    --if-ui-line: #dbe8e6;
+    --if-ui-radius: 14px;
+}
+[data-testid="stMain"] { background: #f5f7fa; }
+[data-testid="stMainBlockContainer"] { padding-top: 2.4rem; padding-bottom: 3.25rem; }
+[data-testid="stMain"] h1,
+[data-testid="stMain"] h2,
+[data-testid="stMain"] h3,
+[data-testid="stMain"] h4 { color: var(--if-ui-ink); letter-spacing: -.02em; }
+[data-testid="stMain"] h2 { font-weight: 760; }
+[data-testid="stMain"] h3 { font-size: 1.25rem; font-weight: 760; }
+[data-testid="stMain"] p { line-height: 1.6; }
+/* Normalize native Streamlit metrics left over in the original invoice detail UI. */
+[data-testid="stMain"] [data-testid="stMetric"] {
+    border: 1px solid var(--if-ui-line);
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 14px rgba(19, 54, 59, .035);
+    min-width: 0;
+}
+[data-testid="stMain"] [data-testid="stMetricLabel"] { color: #69808b; font-weight: 650; }
+[data-testid="stMain"] [data-testid="stMetricValue"] { color: #174438; font-weight: 800; }
+/* Inputs, native forms, tables and expanders consistent with premium cards. */
+[data-testid="stMain"] [data-baseweb="input"],
+[data-testid="stMain"] [data-baseweb="select"] > div,
+[data-testid="stMain"] textarea {
+    border-radius: 10px !important;
+}
+[data-testid="stMain"] [data-baseweb="input"]:focus-within,
+[data-testid="stMain"] [data-baseweb="select"]:focus-within {
+    box-shadow: 0 0 0 3px rgba(17, 132, 101, .10);
+}
+[data-testid="stMain"] [data-testid="stForm"] {
+    border-color: var(--if-ui-line);
+    border-radius: var(--if-ui-radius);
+}
+[data-testid="stMain"] [data-testid="stDataFrame"] {
+    overflow: hidden;
+    border: 1px solid var(--if-ui-line);
+    border-radius: 12px;
+}
+[data-testid="stMain"] [data-testid="stExpander"] {
+    border: 1px solid var(--if-ui-line);
+    border-radius: 12px;
+    overflow: hidden;
+}
+/* Keep buttons proportional; do not overwrite page-level primary colors. */
+[data-testid="stMain"] button[kind="secondary"] {
+    border-radius: 10px;
+    border-color: #cddfda;
+    font-weight: 650;
+}
+[data-testid="stMain"] button[kind="secondary"]:hover {
+    border-color: #82bca7;
+    background: #eff9f4;
+    color: #096b55;
+}
+/* Accessible keyboard focus. */
+[data-testid="stMain"] button:focus-visible,
+[data-testid="stSidebar"] a:focus-visible {
+    outline: 2px solid #0b8d69;
+    outline-offset: 2px;
+}
+@media(max-width:760px) {
+    [data-testid="stMainBlockContainer"] { padding-top: 1.4rem; padding-bottom: 2.4rem; }
+    [data-testid="stMain"] [data-testid="stMetric"] { padding: 13px 14px; }
+}
+@media(prefers-reduced-motion:reduce) {
+    [data-testid="stMain"] button { transition: none !important; }
+}
+</style>

@@ -636,25 +636,207 @@ def render_invoice_directory():
 # TAB 2 — CREATE INVOICE
 # =====================================================
 
+
 def render_create_invoice():
+    from html import escape
+    from invoiceflow.invoice_store import calculate_amounts
 
-    st.subheader("Create New Invoice")
+    # Reset selected fields after a successful save.
+    if st.session_state.pop("ci_reset_after_save", False):
+        for key in (
+            "ci_invoice_number_v2",
+            "ci_subtotal_v2",
+            "ci_vat_v2",
+        ):
+            st.session_state.pop(key, None)
 
-    st.caption(
-        "Purchase = invoice from a supplier. "
-        "Sale = invoice issued to a customer."
-    )
+    st.html("""
+    <style>
+    .ci-header {
+        padding: 23px 0 17px;
+    }
 
-    invoice_type = st.selectbox(
+    .ci-eyebrow {
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.6px;
+        color: #07876d;
+        margin-bottom: 9px;
+    }
+
+    .ci-title {
+        font-size: 26px;
+        font-weight: 800;
+        color: #173747;
+        letter-spacing: -.6px;
+        margin-bottom: 8px;
+    }
+
+    .ci-description {
+        font-size: 13px;
+        color: #758994;
+        line-height: 1.7;
+    }
+
+    .ci-step {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        margin: 16px 0 12px;
+    }
+
+    .ci-step-number {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 29px;
+        height: 29px;
+        border-radius: 9px;
+        background: #e5f5ee;
+        color: #087d62;
+        font-weight: 800;
+        font-size: 12px;
+    }
+
+    .ci-step-title {
+        font-size: 15px;
+        font-weight: 750;
+        color: #193746;
+    }
+
+    .st-key-ci_form_workspace {
+        background: #ffffff !important;
+        border: 1px solid #dce9e5 !important;
+        border-radius: 19px !important;
+        padding: 20px 24px !important;
+        box-shadow: 0 7px 26px rgba(17,55,60,.045);
+    }
+
+    .ci-summary {
+        background: linear-gradient(125deg,#173c39,#126e59);
+        border-radius: 16px;
+        padding: 23px 26px;
+        color: #ffffff;
+        margin: 17px 0;
+    }
+
+    .ci-summary-label {
+        color: #c7e9dd;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .6px;
+    }
+
+    .ci-summary-amount {
+        font-size: 31px;
+        font-weight: 800;
+        margin: 10px 0 16px;
+        color: #ffffff;
+    }
+
+    .ci-summary-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 12px;
+        color: #ddf3ea;
+        padding: 6px 0;
+    }
+
+    .ci-summary-total {
+        border-top: 1px solid rgba(255,255,255,.22);
+        padding-top: 13px;
+        margin-top: 8px;
+        font-weight: 800;
+        color: #ffffff;
+    }
+
+    .ci-empty {
+        text-align: center;
+        border: 1px dashed #bedccf;
+        border-radius: 17px;
+        background: #f6fbf8;
+        padding: 35px 25px;
+        margin: 16px 0;
+    }
+
+    .ci-empty-icon {
+        font-size: 32px;
+        margin-bottom: 12px;
+    }
+
+    .ci-empty-title {
+        font-size: 19px;
+        color: #173d38;
+        font-weight: 800;
+        margin-bottom: 9px;
+    }
+
+    .ci-empty-text {
+        font-size: 13px;
+        color: #6b8580;
+        line-height: 1.7;
+        max-width: 460px;
+        margin: auto;
+    }
+
+    .ci-footer-note {
+        font-size: 11px;
+        color: #78908b;
+        line-height: 1.7;
+        padding: 9px 0;
+    }
+
+    .st-key-ci_save_button button {
+        min-height: 47px !important;
+        border-radius: 11px !important;
+        font-weight: 750 !important;
+    }
+
+    @media(max-width:650px) {
+        .st-key-ci_form_workspace {
+            padding: 15px !important;
+        }
+
+        .ci-summary {
+            padding: 18px;
+        }
+    }
+    </style>
+    """)
+
+    st.html("""
+    <div class="ci-header">
+        <div class="ci-eyebrow">
+            INVOICE MANAGEMENT / CREATE
+        </div>
+        <div class="ci-title">
+            Create New Invoice
+        </div>
+        <div class="ci-description">
+            Enter business details, calculate taxes and
+            save your invoice in one organized workspace.
+        </div>
+    </div>
+    """)
+
+    invoice_type = st.segmented_control(
         "Invoice Type",
-        ["Purchase", "Sale"],
-        key="create_invoice_type",
-    )
+        options=["Purchase", "Sale"],
+        default="Purchase",
+        selection_mode="single",
+        key="ci_invoice_type_v2",
+    ) or "Purchase"
 
     required_contact_type = (
         "Supplier"
         if invoice_type == "Purchase"
         else "Customer"
+    )
+
+    st.caption(
+        "Purchase: invoice received from a supplier. "
+        "Sale: invoice issued to a customer."
     )
 
     contacts = list_contacts()
@@ -666,18 +848,28 @@ def render_create_invoice():
     ]
 
     if not available_contacts:
+        contact_name = escape(required_contact_type.lower())
 
-        st.warning(
-            f"No active {required_contact_type.lower()}s found. "
-            "Create one in Customers & Suppliers first."
-        )
+        st.html(f"""
+        <div class="ci-empty">
+            <div class="ci-empty-icon">🏢</div>
+            <div class="ci-empty-title">
+                No {contact_name} available yet
+            </div>
+            <div class="ci-empty-text">
+                Before creating this invoice, add your
+                first {contact_name} to the contact directory.
+                You can return here afterward.
+            </div>
+        </div>
+        """)
 
         st.page_link(
             "pages/contacts.py",
-            label="Open Customers & Suppliers",
-            icon=":material/groups:",
+            label=f"Create Your First {required_contact_type}",
+            icon=":material/person_add:",
+            width="stretch",
         )
-
         return
 
     contact_labels = {
@@ -685,69 +877,162 @@ def render_create_invoice():
         for contact in available_contacts
     }
 
-    with st.form(
-        "create_invoice_form",
-        clear_on_submit=True,
+    with st.container(
+        border=True,
+        key="ci_form_workspace",
     ):
+        st.html("""
+        <div class="ci-step">
+            <span class="ci-step-number">01</span>
+            <span class="ci-step-title">
+                Business Information
+            </span>
+        </div>
+        """)
 
         contact_id = st.selectbox(
             required_contact_type,
-            list(contact_labels),
+            options=list(contact_labels),
             format_func=lambda value: contact_labels[value],
-            key="create_invoice_contact",
+            key=f"ci_contact_{required_contact_type.lower()}",
         )
 
         invoice_number = st.text_input(
             "Invoice Number",
-            placeholder="INV-1001",
-            key="create_invoice_number",
+            placeholder="INV-2026-001",
+            key="ci_invoice_number_v2",
         )
 
-        issue_col, due_col = st.columns(2)
+        st.html("""
+        <div class="ci-step">
+            <span class="ci-step-number">02</span>
+            <span class="ci-step-title">
+                Invoice Dates
+            </span>
+        </div>
+        """)
 
-        with issue_col:
+        date_col, due_col = st.columns(2)
 
+        with date_col:
             invoice_date = st.date_input(
                 "Invoice Date",
                 value=date.today(),
-                key="create_invoice_date",
+                key="ci_date_v2",
             )
 
         with due_col:
-
             due_date = st.date_input(
                 "Due Date",
                 value=date.today() + timedelta(days=14),
-                key="create_invoice_due_date",
+                key="ci_due_date_v2",
             )
+
+        st.html("""
+        <div class="ci-step">
+            <span class="ci-step-number">03</span>
+            <span class="ci-step-title">
+                Amounts & Tax
+            </span>
+        </div>
+        """)
 
         currency = st.selectbox(
             "Currency",
-            ["EUR", "USD", "ALL"],
-            key="create_invoice_currency",
+            options=["EUR", "USD", "ALL"],
+            key="ci_currency_v2",
         )
 
-        subtotal = st.text_input(
-            "Subtotal",
-            value="100.00",
-            key="create_invoice_subtotal",
-        )
+        amount_col, vat_col = st.columns(2)
 
-        vat_rate = st.text_input(
-            "VAT Rate (%)",
-            value="20",
-            key="create_invoice_vat",
-        )
+        with amount_col:
+            subtotal = st.text_input(
+                "Subtotal",
+                value="100.00",
+                key="ci_subtotal_v2",
+                help="Enter a positive amount with up to two decimals.",
+            )
 
-        submitted = st.form_submit_button(
-            "Save Invoice",
-            type="primary",
-        )
+        with vat_col:
+            vat_rate = st.text_input(
+                "VAT Rate (%)",
+                value="20",
+                key="ci_vat_v2",
+                help="VAT must be between 0% and 100%.",
+            )
 
-    if submitted:
+        # Reuse the existing financial calculation logic.
+        # This keeps the preview consistent with saved invoices.
+        calculation_error = None
 
         try:
+            subtotal_cents, _, total_cents = calculate_amounts(
+                subtotal,
+                vat_rate,
+            )
+        except ValueError as error:
+            calculation_error = str(error)
 
+        if calculation_error:
+            st.info(
+                "Enter valid amounts to see the invoice total. "
+                + calculation_error
+            )
+        else:
+            vat_cents = total_cents - subtotal_cents
+
+            st.html(f"""
+            <div class="ci-summary">
+                <div class="ci-summary-label">
+                    INVOICE SUMMARY
+                </div>
+
+                <div class="ci-summary-amount">
+                    {total_cents / 100:,.2f} {currency}
+                </div>
+
+                <div class="ci-summary-row">
+                    <span>Subtotal</span>
+                    <strong>
+                        {subtotal_cents / 100:,.2f} {currency}
+                    </strong>
+                </div>
+
+                <div class="ci-summary-row">
+                    <span>VAT ({escape(str(vat_rate))}%)</span>
+                    <strong>
+                        {vat_cents / 100:,.2f} {currency}
+                    </strong>
+                </div>
+
+                <div class="ci-summary-row ci-summary-total">
+                    <span>Total Invoice Amount</span>
+                    <strong>
+                        {total_cents / 100:,.2f} {currency}
+                    </strong>
+                </div>
+            </div>
+            """)
+
+        st.html("""
+        <div class="ci-footer-note">
+            Invoice values are validated before saving.
+            Payments are registered separately in Payments.
+        </div>
+        """)
+
+        with st.container(key="ci_save_button"):
+            submitted = st.button(
+                "Save Invoice",
+                icon=":material/save:",
+                type="primary",
+                use_container_width=True,
+                disabled=calculation_error is not None,
+                key="ci_submit_v2",
+            )
+
+    if submitted:
+        try:
             new_id = create_saved_invoice(
                 invoice_type=invoice_type,
                 contact_id=contact_id,
@@ -758,18 +1043,15 @@ def render_create_invoice():
                 subtotal=subtotal,
                 vat_rate=vat_rate,
             )
-
         except ValueError as error:
-
             st.error(str(error))
-
         else:
-
             st.session_state["saved_invoice_notice"] = (
                 f"Invoice #{new_id} saved successfully."
             )
-
+            st.session_state["ci_reset_after_save"] = True
             st.rerun()
+
 
 
 # =====================================================

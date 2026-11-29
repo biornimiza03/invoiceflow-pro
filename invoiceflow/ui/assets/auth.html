@@ -1,0 +1,57 @@
+<section class="invoiceflow-auth" aria-label="InvoiceFlow Pro sign in design preview">
+  <div class="wash w1"></div><div class="wash w2"></div>
+  <aside class="hero">
+    <svg class="hero-lines" viewBox="0 0 900 1000" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke="#2fce99" stroke-width=".85" opacity=".62">
+        <path d="M-190 595 Q140 390 380 700 T900 860"/><path d="M-190 607 Q140 402 380 712 T900 872"/><path d="M-190 619 Q140 414 380 724 T900 884"/><path d="M-190 631 Q140 426 380 736 T900 896"/><path d="M-190 643 Q140 438 380 748 T900 908"/><path d="M-190 655 Q140 450 380 760 T900 920"/><path d="M-190 667 Q140 462 380 772 T900 932"/><path d="M-190 679 Q140 474 380 784 T900 944"/><path d="M-190 691 Q140 486 380 796 T900 956"/><path d="M-190 703 Q140 498 380 808 T900 968"/><path d="M-190 715 Q140 510 380 820 T900 980"/><path d="M-190 727 Q140 522 380 832 T900 992"/>
+        <path d="M880 -100 Q570 110 650 350 T760 880"/><path d="M895 -100 Q585 110 665 350 T775 880"/><path d="M910 -100 Q600 110 680 350 T790 880"/><path d="M925 -100 Q615 110 695 350 T805 880"/><path d="M940 -100 Q630 110 710 350 T820 880"/>
+      </g>
+    </svg>
+    <div class="hero-inner">
+      <div class="brand"><div class="logo">F</div><div class="brand-name">InvoiceFlow <em>Pro</em></div></div>
+      <h2 class="hero-heading">Your finances.<br>Finally <span class="accent">in focus.</span></h2>
+      <p class="hero-desc">A powerful and simple workspace to manage invoices, track payments and gain clear business insights.</p>
+      <div class="analytics" aria-label="Illustrative financial dashboard, not actual business data">
+        <div class="analytics-rear"><div class="bars"><i style="height:66px"></i><i style="height:91px"></i><i style="height:119px"></i></div></div>
+        <div class="analytics-card">
+          <div class="analytics-top"><span class="analytic-title"><svg width="25" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 17V11M10 17V7M17 17V3" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>Business Overview</span><span class="range">Last 30 days ⌄</span></div>
+          <svg class="graph" viewBox="0 0 500 132" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="line-grad" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#40d692"/><stop offset="1" stop-color="#7fffc0"/></linearGradient><linearGradient id="area-grad" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0ddc8c" stop-opacity=".25"/><stop offset="1" stop-color="#0ddc8c" stop-opacity="0"/></linearGradient></defs><path d="M0 102 C42 111 55 84 90 94 C126 106 142 60 184 79 C219 95 254 49 294 59 C330 70 335 89 366 69 C398 39 414 63 440 44 S472 28 492 18 L492 132 L0 132 Z" fill="url(#area-grad)"/><path d="M0 102 C42 111 55 84 90 94 C126 106 142 60 184 79 C219 95 254 49 294 59 C330 70 335 89 366 69 C398 39 414 63 440 44 S472 28 492 18" stroke="url(#line-grad)" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="492" cy="18" r="6" fill="#aaffd3" stroke="#0b8056" stroke-width="2"/></svg>
+          <div class="mini-stats">
+            <div class="mini-stat"><div class="mini-label">▤ &nbsp; Invoices</div><strong>24</strong></div>
+            <div class="mini-stat"><div class="mini-label">▤ &nbsp; Payments</div><strong>€12,480</strong></div>
+            <div class="mini-stat"><div class="mini-label">↗ &nbsp; Growth</div><strong>+18.4%</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-footer"><div class="tag"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 21 6v7c0 6-4.5 8-9 9S3 19 3 13V6l9-4Z"/><path d="m8 12 3 3 5-6"/></svg>Secure &amp; Private</div><span class="sep"></span><div class="tag"><svg width="22" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m13 2-9 12h7l-1 8 10-12h-7V2Z"/></svg>Fast &amp; Reliable</div><span class="sep"></span><div class="tag"><svg width="25" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M4 18v-3m6 3V9m6 9V5m5 13V3"/></svg>Business Insights</div></div>
+    </div>
+  </aside>
+  <div class="auth-form">
+    <h1>Welcome back</h1>
+    <p class="subtitle">Sign in to your workspace.</p>
+    <div id="if-auth-notice" role="status" aria-live="polite" hidden></div>
+    <div id="if-auth-fields-wrapper">
+    <form id="if-auth-form" autocomplete="on">
+    <div class="fields">
+      <label class="field" id="if-email-field"><span class="name">Email address</span><span class="input-shell"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg><input id="if-email" type="email" placeholder="you@company.com" autocomplete="email" aria-label="Email address" required maxlength="254"></span></label>
+      <label class="field" id="if-password-field"><span class="name">Password</span><span class="input-shell"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input id="if-password" type="password" placeholder="Enter your password" autocomplete="current-password" aria-label="Password" required minlength="8" maxlength="128"><button class="eye" type="button" id="if-toggle-password" aria-label="Show password"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
+      <label class="field" id="if-confirm-field" hidden><span class="name">Confirm password</span><span class="input-shell"><input id="if-confirm" type="password" placeholder="Repeat your password" autocomplete="new-password" aria-label="Confirm password" minlength="8" maxlength="128"></span></label>
+    </div>
+    <button type="button" id="if-forgot" class="forgot">Forgot password?</button>
+    <button class="primary-btn" id="if-submit" type="submit">Sign in &nbsp; →</button>
+    </form>
+    <div class="or" id="if-or">or continue with</div>
+    <button class="google-btn" type="button" id="if-google"><svg width="29" height="29" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.29 5.48-4.83 7.18l7.73 6C44.35 38.02 46.98 31.88 46.98 24.55Z"/><path fill="#FBBC05" d="M10.53 28.59A14.41 14.41 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.2A23.89 23.89 0 0 0 0 24c0 3.87.93 7.51 2.56 10.78l7.97-6.19Z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.44-4.88 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48Z"/></svg>Continue with Google</button>
+    <div class="signup" id="if-switch-caption">New to InvoiceFlow? <button type="button" id="if-switch">Create an account</button></div>
+    </div>
+    <div id="if-auth-success" hidden>
+      <div class="if-success-icon">✓</div>
+      <h1>You're signed in</h1>
+      <p class="subtitle">Your account has been authenticated successfully.</p>
+      <div class="if-success-email" id="if-user-email"></div>
+      <p class="if-success-note">Authentication complete. Your private workspace is ready.</p>
+      <button type="button" class="primary-btn" id="if-logout">Sign out</button>
+    </div>
+    <div class="legal">© 2026 InvoiceFlow Pro. All rights reserved. <span>|</span> Privacy Policy <span>|</span> Terms of Service</div>
+  </div>
+</section>

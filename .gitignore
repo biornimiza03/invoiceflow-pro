@@ -34,3 +34,12 @@ temp/
 # Editor files
 .vscode/
 .idea/
+
+# Local bundles and backup files
+*.zip
+*.bak
+*.backup
+*.log
+
+# Local diagnostic scripts
+/scripts/diagnostics/

@@ -1,0 +1,207 @@
+
+<style>
+/* Section headings */
+.if-contact-heading { margin: 21px 0 15px; }
+.if-contact-heading h3 { color:#1d3b49; font-size:19px; font-weight:760; margin:0 0 6px; }
+.if-contact-heading p { color:#748895; font-size:12px; line-height:1.65; margin:0; }
+
+/* Contact overview cards */
+.if-contact-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px; margin:22px 0 27px; }
+.if-contact-stat {
+    min-width:0; padding:19px 20px; background:#fff; border:1px solid #dfe9e9;
+    border-radius:16px; box-shadow:0 5px 18px rgba(18,55,60,.04);
+}
+.if-contact-stat.featured { background:linear-gradient(125deg,#155047,#09846a); border-color:transparent; }
+.if-contact-stat-label { color:#718693; font-size:12px; font-weight:650; }
+.if-contact-stat-value { color:#183543; font-size:29px; font-weight:800; line-height:1.15; margin:11px 0 8px; }
+.if-contact-stat-note { color:#90a0a9; font-size:11px; line-height:1.5; }
+.if-contact-stat.featured .if-contact-stat-label,
+.if-contact-stat.featured .if-contact-stat-note { color:#d1f1e6; }
+.if-contact-stat.featured .if-contact-stat-value { color:#fff; }
+
+/* Premium tabs: same visual language as Payments */
+[data-testid="stTabs"] [role="tablist"],
+.stTabs [role="tablist"],
+.stTabs [data-baseweb="tab-list"] {
+    display:flex !important; align-items:center !important; flex-wrap:wrap !important;
+    gap:9px !important; padding:7px 0 13px !important;
+    border-bottom:none !important; background:transparent !important;
+}
+[data-testid="stTabs"] [data-testid="stTab"],
+[data-testid="stTabs"] [role="tab"],
+.stTabs [role="tab"],
+.stTabs [data-baseweb="tab"] {
+    box-sizing:border-box !important; display:inline-flex !important;
+    align-items:center !important; justify-content:center !important;
+    min-height:42px !important; padding:10px 17px !important;
+    background:#fff !important; border:1px solid #dce8e4 !important;
+    border-radius:10px !important; color:#45636c !important;
+    font-size:13px !important; font-weight:600 !important;
+    box-shadow:0 2px 8px rgba(20,60,60,.025) !important;
+    transition:background-color .2s ease,border-color .2s ease,
+               color .2s ease,box-shadow .2s ease !important;
+}
+[data-testid="stTabs"] [role="tab"] p,
+[data-testid="stTabs"] [data-testid="stTab"] p,
+.stTabs [role="tab"] p { color:inherit !important; font-size:inherit !important; font-weight:inherit !important; }
+[data-testid="stTabs"] [data-testid="stTab"]:hover,
+[data-testid="stTabs"] [role="tab"]:hover,
+.stTabs [role="tab"]:hover,
+.stTabs [data-baseweb="tab"]:hover {
+    background:#e9f7f0 !important; border-color:#b3dcc9 !important; color:#087b61 !important;
+}
+[data-testid="stTabs"] [role="tab"][aria-selected="true"],
+[data-testid="stTabs"] [role="tab"][data-selected],
+[data-testid="stTabs"] [data-testid="stTab"][aria-selected="true"],
+[data-testid="stTabs"] [data-testid="stTab"][data-selected],
+.stTabs [role="tab"][aria-selected="true"],
+.stTabs [role="tab"][data-selected],
+.stTabs [data-baseweb="tab"][aria-selected="true"] {
+    background:#e5f5ec !important; border-color:#97cdb5 !important;
+    color:#087b61 !important; font-weight:700 !important;
+}
+[data-testid="stTabs"] [data-baseweb="tab-highlight"],
+[data-testid="stTabs"] [data-baseweb="tab-border"],
+.stTabs [data-baseweb="tab-highlight"],
+.stTabs [data-baseweb="tab-border"] { display:none !important; }
+[data-testid="stTabs"] [role="tab"]:focus-visible { outline:2px solid #0c9270 !important; outline-offset:2px; }
+
+/* Panels and tables */
+.st-key-contacts_add_panel,
+.st-key-contacts_edit_panel,
+.st-key-contacts_archive_panel,
+.st-key-contacts_restore_panel {
+    background:#fff !important; border:1px solid #dfe9e5 !important;
+    border-radius:16px !important; padding:19px 22px !important;
+    box-shadow:0 5px 18px rgba(18,55,60,.035);
+}
+[data-testid="stMain"] [data-testid="stDataFrame"] { border-radius:12px; overflow:hidden; }
+[data-testid="stMain"] [data-testid="stForm"] { border-radius:13px; }
+
+/* Inline preview */
+.if-contact-preview {
+    display:flex; align-items:flex-start; justify-content:space-between; gap:16px;
+    border:1px solid #dce9e5; background:linear-gradient(120deg,#fff,#f7fcfa);
+    border-radius:15px; padding:18px 21px; margin:19px 0 7px;
+}
+.if-contact-preview-title { color:#193746; font-size:17px; font-weight:750; margin-bottom:7px; overflow-wrap:anywhere; }
+.if-contact-preview-meta { color:#647e88; font-size:12px; line-height:1.8; overflow-wrap:anywhere; }
+.if-contact-tag { display:inline-block; flex-shrink:0; border-radius:9px; padding:7px 11px;
+    background:#e9f7f0; color:#087b61; font-size:12px; font-weight:700; }
+
+/* Empty states and explanatory notes */
+.if-contact-empty {
+    display:flex; align-items:center; gap:16px; padding:23px;
+    background:#fbfdfc; border:1px solid #dfeae7; border-radius:15px; margin:15px 0;
+}
+.if-contact-empty-icon { display:grid; place-items:center; flex-shrink:0;
+    width:46px; height:46px; border-radius:13px; font-size:23px;
+    background:#e9f7f0; color:#0b8968; }
+.if-contact-empty-title { color:#193746; font-size:16px; font-weight:750; margin-bottom:6px; }
+.if-contact-empty-description { color:#758b97; font-size:12px; line-height:1.65; }
+.if-contact-note { padding:12px 15px; margin:14px 0;
+    border-radius:11px; border:1px solid #dcece4; background:#f2faf6;
+    color:#537b6e; font-size:12px; line-height:1.7; }
+
+/* Secondary buttons */
+[data-testid="stMain"] [data-testid="stDownloadButton"] button {
+    background:#fff !important; color:#146b59 !important;
+    border:1px solid #bfded2 !important; border-radius:10px !important;
+    font-weight:650 !important;
+    transition:background-color .2s ease,border-color .2s ease,color .2s ease !important;
+}
+[data-testid="stMain"] [data-testid="stDownloadButton"] button:hover {
+    background:#e9f7f0 !important; border-color:#95cdb7 !important; color:#087b61 !important;
+}
+
+@media (max-width:1080px) { .if-contact-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:600px) {
+    .if-contact-stats { grid-template-columns:1fr; }
+    .if-contact-preview { flex-direction:column; }
+    .if-contact-empty { padding:17px; }
+    .st-key-contacts_add_panel,
+    .st-key-contacts_edit_panel,
+    .st-key-contacts_archive_panel,
+    .st-key-contacts_restore_panel { padding:16px !important; }
+}
+@media (prefers-reduced-motion:reduce) {
+    [data-testid="stTabs"] [role="tab"],
+    [data-testid="stMain"] [data-testid="stDownloadButton"] button { transition:none !important; }
+}
+
+/* ========================================
+   PREMIUM ORANGE ARCHIVE BUTTON
+======================================== */
+
+[data-testid="stMain"]
+.st-key-contacts_archive_button
+[data-testid="stButton"] button,
+[data-testid="stMain"]
+.st-key-contacts_archive_button button {
+
+    background: #FFF0DC !important;
+    color: #9A5109 !important;
+
+    border: 1px solid #EDB66F !important;
+    border-radius: 10px !important;
+
+    font-weight: 700 !important;
+
+    box-shadow:
+        0 3px 10px rgba(180, 110, 30, 0.06) !important;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease !important;
+}
+
+/* Hover — stronger orange */
+
+[data-testid="stMain"]
+.st-key-contacts_archive_button
+[data-testid="stButton"] button:hover:not(:disabled),
+[data-testid="stMain"]
+.st-key-contacts_archive_button button:hover:not(:disabled) {
+
+    background: #FFDCAB !important;
+    color: #824000 !important;
+
+    border-color: #DB933C !important;
+
+    box-shadow:
+        0 4px 13px rgba(180, 110, 30, 0.12) !important;
+}
+
+/* Keep button text orange */
+
+[data-testid="stMain"]
+.st-key-contacts_archive_button button p {
+
+    color: inherit !important;
+    font-weight: inherit !important;
+}
+
+/* Disabled — confirmation not checked */
+
+[data-testid="stMain"]
+.st-key-contacts_archive_button button:disabled {
+
+    background: #F8F2E9 !important;
+    border-color: #E6D9C7 !important;
+    color: #A08E79 !important;
+
+    box-shadow: none !important;
+    cursor: not-allowed !important;
+}
+
+/* Respect reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .st-key-contacts_archive_button button {
+        transition: none !important;
+    }
+}
+
+</style>

@@ -1,6 +1,7 @@
-
-streamlit
-pandas
-altair
-openpyxl
-XlsxWriter
+# Production libraries. Install in a fresh Python 3.11-3.13 environment.
+streamlit>=1.51,<2
+pandas>=2.0,<4
+altair>=5,<7
+openpyxl>=3.1,<4
+XlsxWriter>=3,<4
+supabase>=2,<3

@@ -1,0 +1,224 @@
+
+<style>
+
+.if-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 20px 0 30px;
+}
+
+.if-stat-card {
+    background: #fff;
+    border: 1px solid #dee7e9;
+    border-radius: 16px;
+    padding: 22px;
+    min-height: 155px;
+    box-shadow: 0 4px 18px rgba(20, 40, 50, .035);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.if-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(20, 40, 50, .09);
+}
+
+.if-stat-primary {
+    background: linear-gradient(125deg, #173f3b, #11745d);
+    border-color: transparent;
+}
+
+.if-stat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.if-stat-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #5e7180;
+}
+
+.if-stat-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #f0f4f6;
+    font-size: 18px;
+}
+
+.if-stat-value {
+    font-size: 34px;
+    font-weight: 750;
+    letter-spacing: -1px;
+    color: #172c3a;
+    margin-bottom: 9px;
+}
+
+.if-stat-description {
+    font-size: 11px;
+    color: #83919d;
+}
+
+.if-stat-primary .if-stat-label,
+.if-stat-primary .if-stat-description {
+    color: #d7f6ec;
+}
+
+.if-stat-primary .if-stat-value {
+    color: #fff;
+}
+
+/* ============================================
+   PREMIUM ARCHIVE SUMMARY
+============================================ */
+
+.if-archive-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 23px;
+    margin: 18px 0 22px;
+    border-radius: 16px;
+    background: linear-gradient(120deg, #fff, #f5fbf8);
+    border: 1px solid #dbe9e4;
+    box-shadow: 0 5px 18px rgba(17, 40, 52, .04);
+}
+
+.if-archive-summary-title {
+    font-size: 16px;
+    font-weight: 750;
+    color: #193746;
+    margin-bottom: 5px;
+}
+
+.if-archive-summary-text {
+    font-size: 12px;
+    color: #718894;
+    line-height: 1.6;
+}
+
+.if-archive-counter {
+    flex-shrink: 0;
+    min-width: 64px;
+    text-align: center;
+    background: #e8f7f0;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 27px;
+    font-weight: 800;
+    color: #087d64;
+}
+
+/* ============================================
+   EMPTY ARCHIVE
+============================================ */
+
+.if-archive-empty {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 25px;
+    border: 1px solid #dbe9e4;
+    border-radius: 17px;
+    background: linear-gradient(120deg, #fff, #f8fcfa);
+    margin: 16px 0;
+}
+
+.if-archive-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: #e8f7f0;
+    color: #0b8968;
+    font-size: 24px;
+}
+
+.if-archive-empty-title {
+    color: #193746;
+    font-size: 18px;
+    font-weight: 750;
+    margin-bottom: 6px;
+}
+
+.if-archive-empty-text {
+    color: #758b97;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ============================================
+   RESTORE PANEL
+============================================ */
+
+.st-key-archive_restore_panel {
+    border: 1px solid #dbe9e4 !important;
+    background: #fff !important;
+    border-radius: 17px !important;
+    padding: 21px 23px !important;
+    margin-top: 22px;
+    box-shadow: 0 5px 18px rgba(17, 40, 52, .04);
+}
+
+.if-restore-title {
+    color: #193746;
+    font-size: 18px;
+    font-weight: 750;
+    margin: 0 0 5px;
+}
+
+.if-restore-description {
+    color: #748995;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+/* ============================================
+   RESPONSIVE
+============================================ */
+
+@media (max-width: 1000px) {
+    .if-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .if-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .if-archive-summary {
+        padding: 17px;
+    }
+
+    .if-archive-empty {
+        padding: 18px;
+    }
+
+    .st-key-archive_restore_panel {
+        padding: 16px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .if-stat-card {
+        transition: none;
+    }
+
+    .if-stat-card:hover {
+        transform: none;
+    }
+}
+
+</style>

@@ -1,0 +1,167 @@
+
+<style>
+
+/* Main dashboard already has a page header. */
+.if-fin-hero {
+    display: none !important;
+}
+
+/* Section introductions */
+
+.if-dash-intro {
+    margin: 9px 0 16px;
+}
+
+.if-dash-kicker {
+    color: #087e67;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+}
+
+.if-dash-title {
+    color: #173747;
+    font-weight: 780;
+    font-size: 21px;
+    letter-spacing: -.5px;
+    line-height: 1.3;
+}
+
+.if-dash-desc {
+    color: #718695;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 6px;
+}
+
+.if-dash-section {
+    margin: 22px 0 12px;
+}
+
+.if-dash-section h3 {
+    font-size: 18px;
+    font-weight: 750;
+    color: #173747;
+    margin: 0 0 6px;
+}
+
+.if-dash-section p {
+    font-size: 12px;
+    color: #718695;
+    margin: 0;
+}
+
+/* Shared metric cards */
+
+.if-dash-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+    margin: 14px 0 20px;
+}
+
+.if-dash-grid.two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.if-dash-card {
+    border: 1px solid #dce8e9;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 20px;
+    min-width: 0;
+    box-shadow: 0 5px 19px rgba(15,45,56,.04);
+}
+
+.if-dash-card.primary {
+    background: linear-gradient(125deg, #175146, #078467);
+    border-color: transparent;
+}
+
+.if-dash-card-label {
+    color: #69818e;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.if-dash-card-value {
+    color: #173747;
+    font-size: clamp(20px, 2vw, 27px);
+    margin: 12px 0 8px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.if-dash-card-note {
+    color: #889ba5;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.if-dash-card.primary .if-dash-card-label,
+.if-dash-card.primary .if-dash-card-note {
+    color: #d2eee5;
+}
+
+.if-dash-card.primary .if-dash-card-value {
+    color: white;
+}
+
+/* Spreadsheet welcome panel */
+
+.if-dash-welcome {
+    background: linear-gradient(120deg, #f6fbf9, #fff);
+    border: 1px solid #d8e9e3;
+    border-radius: 18px;
+    padding: 23px 26px;
+    margin: 17px 0 16px;
+}
+
+.if-dash-welcome h3 {
+    color: #173747;
+    font-size: 20px;
+    margin: 0 0 9px;
+    font-weight: 760;
+}
+
+.if-dash-welcome p {
+    color: #6b8290;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Information notes */
+
+.if-dash-help {
+    border-left: 3px solid #0b8b6b;
+    background: #f0f9f5;
+    padding: 12px 15px;
+    border-radius: 0 11px 11px 0;
+    color: #4a7566;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 13px;
+}
+
+/* Responsive design */
+
+@media (max-width: 1050px) {
+    .if-dash-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .if-dash-grid,
+    .if-dash-grid.two {
+        grid-template-columns: 1fr;
+    }
+
+    .if-dash-welcome {
+        padding: 19px;
+    }
+}
+
+</style>

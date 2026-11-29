@@ -679,7 +679,6 @@ st.html("""
 """)
 
 data = st.session_state.get("validated_invoices")
-
 if not isinstance(data, pd.DataFrame) or data.empty:
     empty_page()
 
