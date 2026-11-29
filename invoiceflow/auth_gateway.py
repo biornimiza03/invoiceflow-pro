@@ -12,7 +12,15 @@ import time
 import streamlit as st
 from supabase import create_client, ClientOptions
 
-LOCAL_URL = "http://localhost:8503/"
+def app_redirect_url():
+    from urllib.parse import urlsplit
+
+    parts = urlsplit(st.context.url)
+
+    if parts.scheme not in ("http", "https") or not parts.netloc:
+        raise ValueError("Invalid application URL")
+
+    return f"{parts.scheme}://{parts.netloc}/"
 
 
 # Visual assets are separate files, not 37 KB of escaped string literals.
@@ -225,7 +233,7 @@ def render_auth():
                 response = client.auth.sign_up({
                     "email": account_email,
                     "password": pw,
-                    "options": {"email_redirect_to": f"{LOCAL_URL}?if_flow={flow}"},
+                    "options": {"email_redirect_to": f"{app_redirect_url()}?if_flow={flow}"},
                 })
                 if response.user and response.session:
                     pending_flows().discard(flow)
@@ -243,7 +251,7 @@ def render_auth():
             try:
                 response = client.auth.sign_in_with_oauth({
                     "provider": "google",
-                    "options": {"redirect_to": f"{LOCAL_URL}?if_flow={flow}"},
+                    "options": {"redirect_to": f"{app_redirect_url()}?if_flow={flow}"},
                 })
                 if not response.url:
                     raise ValueError("No redirect URL")
@@ -258,7 +266,7 @@ def render_auth():
             try:
                 client.auth.reset_password_for_email(
                     account_email,
-                    {"redirect_to": f"{LOCAL_URL}?if_flow={flow}&purpose=reset"},
+                    {"redirect_to": f"{app_redirect_url()}?if_flow={flow}&purpose=reset"},
                 )
                 set_message("If this address is registered, you will receive a password recovery email.", "ok", "reset_request")
             except Exception:
