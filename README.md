@@ -1,303 +1,119 @@
-
 # InvoiceFlow Pro
 
-### Financial Invoice Management & Spreadsheet Automation
+**Secure invoice management, payment tracking, and spreadsheet analytics**
+*Python · Streamlit · Supabase Auth · PostgreSQL · Pandas · Altair*
 
-**InvoiceFlow Pro** is a Python-based financial management application designed to simplify invoice tracking, payment monitoring, spreadsheet validation, and business reporting.
+InvoiceFlow Pro is a personal software engineering portfolio project built to simplify day-to-day invoice operations. It combines an authenticated, per-user cloud workspace for contacts, saved invoices, and recorded payments with a separate CSV/Excel analysis workspace.
 
-Built with Streamlit, SQLite, Pandas, and Python, the application combines a persistent business invoice workspace with a separate CSV/Excel analysis environment.
+Developed as part of the **52-Week Developer Challenge**.
 
-This project was developed as part of the **52-Week Developer Challenge**, a practical software engineering portfolio initiative.
+> **Release status:** Cloud v2 is being prepared for public deployment. The automated test suite has passed locally (107 tests reported on 29 November 2026), and core create-invoice/payment flows have been exercised against Supabase. The full production smoke test and security checklist are required before a public release is marked complete.
 
----
+## Features
 
-## Overview
-
-Managing invoices and financial records through spreadsheets can become repetitive, time-consuming, and prone to errors.
-
-InvoiceFlow Pro provides a centralized interface where users can:
-
-- Manage saved business invoices.
-- Track payments and outstanding balances.
-- Organize customers and suppliers.
-- Import and validate invoice spreadsheets.
-- Explore financial analytics and reports.
-- Export processed invoice data.
-
-The application separates saved business records from temporary spreadsheet imports to avoid mixing unrelated financial data.
-
-## Key Features
-
-### Financial Dashboard
-
-- Business financial overview
-- Active invoice summaries
-- Payment and outstanding balance monitoring
-- Currency-specific financial reporting
-- Invoice value breakdown
-- Spreadsheet analysis workspace
-
-### Invoice Management
-
-- View and organize invoice records
-- Search and filter invoices
-- Inspect invoice details
-- Manage archived records
-- Review validation results
-
-### Saved Business Invoices
-
-- SQLite-backed invoice storage
-- Persistent local business records
-- Invoice detail views
-- Archive and restore functionality
-- Payment history integration
-
-### Payments
-
-- Register invoice payments
-- Track partial and completed payments
-- Monitor remaining balances
-- Review recorded transactions
-- Explore financial insights
-
-### Customers & Suppliers
-
-- Create contact records
-- Edit contact information
-- Organize customers and suppliers
-- Archive and restore contacts
-
-### CSV & Excel Automation
-
-- Upload CSV and XLSX spreadsheets
-- Import multiple files
-- Validate invoice data
-- Identify records requiring review
-- Filter imported records
-- Analyze validated amounts by currency
-- Export CSV and Excel reports
-
-### Demo Dataset
-
-A sample invoice dataset is available for exploring spreadsheet analysis without uploading a personal file.
-
----
-
-## Technology Stack
-
-| Category | Technologies |
+| Area | Key capabilities |
 |---|---|
-| Language | Python |
-| Web Interface | Streamlit |
-| Data Processing | Pandas |
-| Database | SQLite |
-| Data Visualization | Altair, Streamlit Charts |
-| Spreadsheet Processing | CSV, Excel |
-| Testing | Pytest |
-| Version Control | Git, GitHub |
+| Authentication | Email account creation, email confirmation, sign-in/sign-out, Google OAuth |
+| Executive Dashboard | Currency-specific KPIs, invoices and payments, cash-in/cash-out trends, invoice statuses, activity and financial insights |
+| Contacts | Customer and supplier directory, create, search, edit, archive and restore |
+| Saved Invoices | Purchase and sale invoices, detailed views, filters, payment status, archive/restore, CSV export |
+| Payments | Register payments, track outstanding balances, payment history, reports and CSV exports |
+| Spreadsheet Analysis | CSV/XLSX import, row-level invoice validation, duplicate checks, review, charts and exports |
+| UI | Premium responsive multi-page Streamlit workspace with reusable components |
 
----
+### How the two data workspaces differ
 
-## Application Architecture
+- **Cloud workspace:** Contacts, saved invoices, and registered payments are stored in **Supabase PostgreSQL**. Row Level Security (RLS) restricts access by authenticated user.
+- **Spreadsheet workspace:** Uploaded CSV/Excel records and demonstration data are **session-only**. Uploading does *not* automatically create cloud invoices. Use the Saved Invoices workflow for persistent records.
+- **Legacy reference app:** The repository retains the original SQLite implementation for educational/reference purposes. It is not the protected multi-user cloud app.
 
-The application follows a modular organization that separates the user interface from data processing and business logic.
+## Technology stack
+
+- **Application/UI:** Python, Streamlit, HTML/CSS components
+- **Cloud data/authentication:** Supabase Auth, PostgreSQL, Row Level Security
+- **Analytics and file processing:** Pandas, Altair, openpyxl, XlsxWriter
+- **Quality:** pytest
+- **Hosting target:** Streamlit Community Cloud
+
+## Project layout
 
 ```text
-W01-InvoiceFlow/
-|
-|-- app.py
-|-- legacy_app.py
-|
-|-- pages/
-|   |-- dashboard.py
-|   |-- invoices.py
-|   |-- saved_invoices.py
-|   |-- payments.py
-|   |-- contacts.py
-|
-|-- invoiceflow/
-|   |-- analytics.py
-|   |-- validator.py
-|   |-- reader.py
-|   |-- reporter.py
-|   |-- database.py
-|   |-- invoice_store.py
-|   |-- payments.py
-|   |-- saved_analytics.py
-|   |-- dashboard_financial.py
-|   |-- financial_insights.py
-|   |-- dashboard_skin.py
-|   |-- sidebar_styles.py
-|
-|-- sample_data/
-|-- tests/
-|-- .streamlit/
-|   |-- config.toml
-|
-|-- requirements.txt
-|-- .gitignore
-|-- README.md
+app_cloud.py                # Authenticated cloud entrypoint (deployment target)
+app.py                      # Legacy SQLite reference entrypoint
+pages/cloud_*.py            # Six authenticated pages
+pages/*.py                  # Original reference pages
+invoiceflow/cloud/          # Cloud adapters, finance, contacts, invoice details
+invoiceflow/ui/             # Shared UI, sidebar, authentication assets
+invoiceflow/                # Domain validation, analytics, compatibility modules
+sql/                        # Initial database schema and payment/invoice-edit RPCs
+sample_data/                # Demonstration invoice data
+tests/                      # Automated tests
+docs/                       # Architecture, feature matrix, QA and setup notes
+.streamlit/config.toml      # Non-secret Streamlit configuration
+.streamlit/secrets.toml.example  # Template, NOT actual credentials
 ```
 
-*The tree highlights the principal files and folders rather than every source module.*
+## Local setup
 
-### Data Separation
-
-InvoiceFlow Pro uses two different data workflows.
-
-**1. Persistent Business Data**
-
-Saved invoices, contacts, and payment records are managed through a local SQLite database.
-
-**2. Spreadsheet Analysis**
-
-Imported CSV and Excel invoices are validated and analyzed through Streamlit session data.
-
-This separation helps prevent temporary imports from modifying saved business records.
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- Python
-- Git
-- A terminal or code editor such as VS Code
-
-### 1. Clone the Repository
-
-```bash
-git clone <YOUR_REPOSITORY_URL>
-cd W01-InvoiceFlow
-```
-
-Replace the repository URL with the published GitHub link.
-
-### 2. Create a Virtual Environment
-
-```bash
-python -m venv .venv
-```
-
-Activate it on Windows PowerShell:
+**Requirements:** Python 3.11–3.13, Git, and a Supabase project with the required tables, RLS policies, and RPCs.
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
+git clone https://github.com/biornimiza03/invoiceflow-pro.git
+cd invoiceflow-pro
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 ```
 
-On macOS/Linux:
+Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and configure your own Supabase URL and **publishable/anon** key. **Do not commit the secrets file or a service-role key.**
 
-```bash
-source .venv/bin/activate
+For a fresh development database, review and apply `sql/00_initial_schema.sql` in the Supabase SQL Editor. Review and install `sql/01_payment_rpc.sql` and `sql/02_invoice_edit_rpc.sql` if they are not already present. Do not blindly reapply schema SQL to a populated database.
+
+Run the authenticated app:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app_cloud.py --server.port 8503
 ```
 
-### 3. Install Dependencies
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-### 4. Run the Application
-
-```bash
-python -m streamlit run app.py
-```
-
-Open the local address displayed in the terminal, typically:
-
-`http://localhost:8501`
-
----
+Open `http://localhost:8503`, create or sign in to your account, and use the workspace. Google sign-in requires an appropriately configured OAuth provider and redirect URLs in Supabase and Google Cloud.
 
 ## Testing
 
-The project includes automated tests implemented with Pytest.
-
-Run the test suite using:
-
-```bash
-python -m pytest -q
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m compileall -q app_cloud.py invoiceflow pages
 ```
 
-Testing covers important parts of invoice processing and business functionality.
+**Latest reported local result:** 107 pytest tests passed (29 November 2026). This does not replace an end-to-end test of the deployed production URL. Core cloud flows and two-account RLS isolation were tested during development; recheck these after any authentication or database security change.
 
-The test suite should be executed before each release.
+## Deployment
 
----
+For **Streamlit Community Cloud**, use:
 
-## Security & Data Handling
+- **Repository:** `biornimiza03/invoiceflow-pro`
+- **Branch:** `main` after the release branch has been reviewed and merged
+- **Main file path:** `app_cloud.py` — **not** `app.py`
+- **Dependencies:** `requirements.txt`
+- **Secrets:** Set the `[supabase]` configuration privately in the Streamlit app settings (from the example file); never commit actual values
+- **OAuth:** Configure production redirect URLs at Supabase and Google Cloud. Rotate any previously exposed OAuth client secret before public rollout.
 
-The application uses local SQLite storage.
+Production status should be verified with an authenticated smoke test; do not assume that a successful Git push means the deployed app is working.
 
-The following files are excluded from version control:
+## Security design
 
-- Virtual environments
-- Local SQLite databases
-- Environment variables and secrets
-- Python cache files
-- Temporary files and generated exports
+- The authenticated cloud entrypoint gates all six cloud pages.
+- Tables use owner-scoped RLS and user-bound relationships in PostgreSQL.
+- Payment registration and invoice editing rely on server-side PostgreSQL functions to enforce financial constraints.
+- No service-role key should be embedded in the Streamlit application.
+- Secrets, local databases, virtual environments, and temporary exports are excluded from Git.
+- Cross-user access and sign-out/session cleanup must remain part of release verification.
 
-The repository is intended to contain application source code and safe demonstration resources, not private financial records.
+## Limitations and planned improvements
 
-### Deployment Considerations
+- Spreadsheet uploads are not automatically saved as cloud invoices.
+- Browser-based production smoke tests and OAuth redirect verification must be completed after deployment.
+- The original SQLite app remains in the codebase as a separate reference implementation; it is not intended for multi-user public hosting.
+- Further improvements can include server-side import history, richer invoice exports, and additional integration testing.
 
-SQLite provides local persistence, but a deployment using ephemeral storage may lose saved records when the application restarts.
+## Portfolio context
 
-A production multi-user deployment would require additional work on persistent storage, access control, security, and data isolation.
-
----
-
-## Skills Demonstrated
-
-- Python application development
-- Data validation and transformation
-- Modular software architecture
-- SQLite database integration
-- Financial data processing
-- Interactive dashboards
-- CSV and Excel automation
-- User interface customization
-- Automated testing
-- Git-based version control
-
----
-
-## Future Improvements
-
-Potential enhancements include:
-
-- User authentication
-- Multi-user data isolation
-- Hosted database integration
-- Advanced financial reporting
-- Cloud file storage
-- CI/CD automation
-- Improved deployment persistence
-
-These are planned enhancements, not current features.
-
----
-
-## Project Context
-
-**Project:** W01 — InvoiceFlow Pro
-
-**Program:** 52-Week Developer Challenge
-
-**Type:** Independent software engineering portfolio project
-
-**Status:** Functional local prototype — preparing public release
-
-**Purpose:** Demonstrate practical Python development, business workflow automation, financial data processing, and software engineering practices.
-
----
-
-## Author
-
-**Biorn Ndue Miza**
-
-Computer Science Graduate — POLIS University
-
-Software Engineering | Python Development | Web Applications
+This is a **personal portfolio and learning project**, not a claim of paid client delivery. It demonstrates practical experience with Python application design, data validation, database isolation, secure authentication, UI development, financial workflows, testing, and deployment.

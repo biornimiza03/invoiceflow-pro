@@ -1,0 +1,86 @@
+
+/* Only for this isolated Streamlit visual preview */
+html, body, [data-testid="stApp"], [data-testid="stMain"] {margin:0!important;padding:0!important;background:#f8faf8!important;}
+html, body {overflow-x:hidden!important;}
+[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecoration"], [data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], #MainMenu, footer {display:none!important;}
+[data-testid="stMainBlockContainer"], .block-container {padding:0!important;margin:0!important;max-width:none!important;width:100%!important;}
+[data-testid="stVerticalBlock"] {gap:0!important;}
+[data-testid="stElementContainer"]:has(.invoiceflow-auth) {margin:0!important;padding:0!important;}
+.invoiceflow-auth, .invoiceflow-auth * {box-sizing:border-box;}
+.invoiceflow-auth {--mint:#8af6b4; --emerald:#006b45; font-family:Inter,"Segoe UI",Arial,sans-serif; isolation:isolate; position:relative; overflow:hidden; width:100%; min-height:100dvh; color:#121927; background:linear-gradient(120deg,#f8faf7 20%,#fff 65%,#f5f8f5 100%);}
+.invoiceflow-auth .wash {position:absolute; pointer-events:none; z-index:-1; border-radius:50%; background:radial-gradient(circle,#dcece3 0%,rgba(223,240,229,0) 70%);}
+.invoiceflow-auth .wash.w1 {width:450px;height:400px;right:-170px;top:-200px;}
+.invoiceflow-auth .wash.w2 {width:450px;height:400px;left:48%;bottom:-250px;}
+.invoiceflow-auth .hero {position:absolute; z-index:1; inset:0 auto 0 0; width:58.6%; overflow:hidden; clip-path:polygon(0 0,93.2% 0,83.25% 100%,0 100%); color:white; background:radial-gradient(ellipse at 69% 14%,rgba(19,113,91,.45),transparent 38%),radial-gradient(ellipse at 14% 71%,rgba(10,117,98,.26),transparent 43%),linear-gradient(123deg,#092b29 0%,#063b34 57%,#0c493d 100%);}
+.invoiceflow-auth .hero:after {content:""; position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 0 84%,rgba(0,174,116,.22),transparent 42%);}
+.invoiceflow-auth .hero-lines {position:absolute;width:108%;height:100%;inset:0;pointer-events:none;opacity:.62;z-index:0;}
+.invoiceflow-auth .hero-inner {position:relative;z-index:2;margin:0;min-height:100dvh;width:80%; padding:5.5vh 0 5.2vh 6.2vw; display:flex;flex-direction:column;}
+.invoiceflow-auth .brand {display:flex;align-items:center;gap:22px;flex:none;}
+.invoiceflow-auth .logo {display:grid;place-items:center;width:62px;height:64px;border-radius:13px;color:#ddffec;font-size:43px;font-weight:900;font-style:italic;line-height:1;text-shadow:0 1px 2px #096d50;background:linear-gradient(145deg,#02be7e 0%,#007e5f 100%);box-shadow:0 13px 30px rgba(0,0,0,.1);}
+.invoiceflow-auth .brand-name {white-space:nowrap;font-size:31px;font-weight:800;letter-spacing:-1.1px;}
+.invoiceflow-auth .brand-name em {font-style:normal;color:var(--mint);}
+.invoiceflow-auth .hero-heading {margin:5.4vh 0 0 0; font-size:clamp(39px,4.25vw,70px);font-weight:850;line-height:1.035; letter-spacing:-.045em;white-space:nowrap;}
+.invoiceflow-auth .hero-heading .accent {color:var(--mint);position:relative;}
+.invoiceflow-auth .hero-heading .accent:after {position:absolute;content:"";height:5px;left:49%;right:1%;bottom:-12px;transform:rotate(-3deg);border-radius:50%;background:var(--mint);}
+.invoiceflow-auth .hero-desc {max-width:min(645px,83%);margin:30px 0 0 0;font-size:clamp(16px,1.5vw,23px);font-weight:400;line-height:1.46;color:#e0f3ed;}
+.invoiceflow-auth .analytics {position:relative; flex:none;width:min(595px,100%);height:345px;margin-top:4.4vh;transform:rotate(-1deg);}
+.invoiceflow-auth .analytics-rear {position:absolute;right:-30px;top:0;width:48%;height:183px;border-radius:20px;background:linear-gradient(145deg,rgba(112,236,189,.12),rgba(3,81,68,.25));border:1px solid rgba(122,238,198,.27);transform:rotate(6deg);box-shadow:0 12px 34px rgba(0,0,0,.14);overflow:hidden;}
+.invoiceflow-auth .analytics-rear .bars {display:flex;position:absolute;bottom:21px;right:21px;align-items:end;gap:16px;height:120px;}
+.invoiceflow-auth .analytics-rear .bars i {width:20px;border-radius:4px 4px 0 0;background:linear-gradient(#0cc88b,#0c715d);opacity:.85;}
+.invoiceflow-auth .analytics-card {position:absolute;top:36px;left:22px;width:87%;height:286px;border-radius:19px;padding:24px 24px 17px;background:linear-gradient(115deg,rgba(16,71,64,.86),rgba(7,47,43,.88));border:1px solid rgba(129,255,195,.5);box-shadow:0 22px 55px rgba(0,0,0,.25);backdrop-filter:blur(7px);}
+.invoiceflow-auth .analytics-top {display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;font-size:16px;font-weight:750;}
+.invoiceflow-auth .analytics-top .analytic-title {display:flex;align-items:center;gap:10px;}
+.invoiceflow-auth .analytics-top .analytic-title svg {color:#63ffac;}
+.invoiceflow-auth .analytics-top .range {font-size:12px;font-weight:500;color:#e4fff2;border:1px solid #366959;border-radius:8px;padding:7px 9px;white-space:nowrap;}
+.invoiceflow-auth .graph {width:100%;height:128px;margin:11px 0 2px;overflow:visible;}
+.invoiceflow-auth .mini-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;}
+.invoiceflow-auth .mini-stat {border-radius:13px;padding:11px 13px 9px;background:linear-gradient(160deg,rgba(75,139,116,.24),rgba(10,53,48,.43));border:1px solid rgba(123,209,172,.22);min-height:76px;}
+.invoiceflow-auth .mini-stat .mini-label {display:flex;align-items:center;gap:7px;font-size:12px;color:#effff4;white-space:nowrap;}
+.invoiceflow-auth .mini-stat .mini-label svg {color:#75efaa;flex:none;}
+.invoiceflow-auth .mini-stat strong {display:block;font-size:20px;letter-spacing:-.4px;margin:4px 0 0 0;color:#fff;}
+.invoiceflow-auth .mini-stat:last-child strong {color:#62f3a4;}
+.invoiceflow-auth .hero-footer {margin-top:auto;display:flex;align-items:center;gap:22px;white-space:nowrap;padding:0 0 4px 0;font-size:14px;font-weight:650;color:#eefef5;}
+.invoiceflow-auth .hero-footer .tag {display:flex;align-items:center;gap:10px;}
+.invoiceflow-auth .hero-footer .tag svg {color:#79f7af;}
+.invoiceflow-auth .hero-footer .sep {width:1px;height:33px;background:rgba(172,240,210,.35);}
+.invoiceflow-auth .auth-form {position:relative;z-index:2;margin-left:59.1%;width:35.8%;min-height:100dvh;display:flex; flex-direction:column;justify-content:center;padding:48px 0 48px 0;}
+.invoiceflow-auth h1 {font-size:clamp(36px,4.05vw,67px);font-weight:850;letter-spacing:-.055em;margin:0;color:#101826;line-height:1.06;white-space:nowrap;}
+.invoiceflow-auth .subtitle {font-size:clamp(17px,1.45vw,23px);color:#4d555a;margin:10px 0 51px;}
+.invoiceflow-auth .fields {margin:0;padding:0;border:0;}
+.invoiceflow-auth .field {display:block;margin-bottom:26px;}
+.invoiceflow-auth .field .name {display:block;font-size:18px;font-weight:700;margin-bottom:11px;color:#111827;}
+.invoiceflow-auth .input-shell {display:flex;align-items:center;gap:14px;padding:0 17px;width:100%;height:56px;border:1px solid #bdc7cc;border-radius:11px;background:rgba(255,255,255,.84);box-shadow:0 3px 8px rgba(25,48,37,.03);}
+.invoiceflow-auth .input-shell svg {color:#515e65;flex:none;}
+.invoiceflow-auth .input-shell input {border:0!important;outline:0!important;box-shadow:none!important;flex:1;width:100%;height:100%;font-size:17px;color:#0e1822;background:transparent!important;min-width:0;padding:0!important;font-family:inherit;}
+.invoiceflow-auth .input-shell input::placeholder {color:#69747a;opacity:1;}
+.invoiceflow-auth .input-shell:focus-within {border-color:#05875c;box-shadow:0 0 0 3px rgba(0,121,80,.1);}
+.invoiceflow-auth .input-shell .eye {border:0;background:transparent;cursor:default;color:#4f5a5e;padding:4px;display:grid;place-items:center;}
+.invoiceflow-auth .forgot {display:block;text-align:right;font-size:17px;color:#006644;text-decoration:none;font-weight:700;margin-top:-13px;margin-bottom:34px;}
+.invoiceflow-auth .primary-btn {width:100%;height:63px;border:0;border-radius:11px;background:linear-gradient(180deg,#008452,#006440);box-shadow:0 10px 16px rgba(25,68,48,.11);color:#fff;font-size:20px;font-weight:750;font-family:inherit;cursor:default;}
+.invoiceflow-auth .or {display:flex;align-items:center;gap:23px;margin:43px 0 28px;font-size:17px;color:#3b4349;white-space:nowrap;}
+.invoiceflow-auth .or:before,.invoiceflow-auth .or:after {content:"";height:1px;background:#bfc7ca;flex:1;}
+.invoiceflow-auth .google-btn {display:flex;gap:16px;align-items:center;justify-content:center;width:100%;height:61px;border:1px solid #bdc7cf;border-radius:12px;background:rgba(255,255,255,.8);color:#111827;font-size:20px;font-weight:720;font-family:inherit;cursor:default;}
+.invoiceflow-auth .signup {text-align:center;font-size:17px;color:#3c484e;margin-top:41px;white-space:nowrap;}
+.invoiceflow-auth .signup span {font-weight:750;color:#006e4b;}
+.invoiceflow-auth .legal {text-align:center;white-space:nowrap;font-size:12.5px;color:#697177;margin-top:76px;}
+.invoiceflow-auth .legal span {margin:0 11px;color:#abb4b8;}
+@media(max-height:840px) and (min-width:901px) {.invoiceflow-auth .hero-inner {padding-top:4vh;padding-bottom:4vh;}.invoiceflow-auth .hero-heading {margin-top:4vh}.invoiceflow-auth .hero-desc {margin-top:22px}.invoiceflow-auth .analytics {margin-top:2vh;transform:scale(.87) rotate(-1deg);transform-origin:top left;height:295px}.invoiceflow-auth .auth-form {padding-top:28px;padding-bottom:28px}.invoiceflow-auth .subtitle {margin-bottom:25px}.invoiceflow-auth .field {margin-bottom:17px}.invoiceflow-auth .forgot {margin-bottom:22px}.invoiceflow-auth .or {margin:25px 0 18px}.invoiceflow-auth .signup {margin-top:24px}.invoiceflow-auth .legal {margin-top:42px}}
+@media(max-width:1400px) and (min-width:901px) {.invoiceflow-auth .hero-inner {padding-left:5vw;width:86%}.invoiceflow-auth .brand-name {font-size:26px}.invoiceflow-auth .hero-heading {font-size:clamp(40px,4.1vw,61px)}.invoiceflow-auth .analytics {transform:scale(.85) rotate(-1deg);transform-origin:top left;height:280px}.invoiceflow-auth .hero-footer {font-size:12px;gap:12px}.invoiceflow-auth .hero-footer .tag {gap:5px}.invoiceflow-auth .auth-form {margin-left:59%;width:37.5%}.invoiceflow-auth .signup {font-size:15px}.invoiceflow-auth .legal {font-size:11px}.invoiceflow-auth h1 {font-size:clamp(35px,4vw,57px)}}
+@media(max-width:900px) {.invoiceflow-auth{display:flex;flex-direction:column;min-height:100dvh;overflow:hidden}.invoiceflow-auth .hero{position:relative;width:100%;clip-path:none;min-height:270px}.invoiceflow-auth .hero-inner{width:100%;min-height:270px;padding:24px 7% 26px}.invoiceflow-auth .brand .logo{width:42px;height:42px;font-size:28px;border-radius:10px}.invoiceflow-auth .brand-name{font-size:22px}.invoiceflow-auth .hero-heading{font-size:clamp(31px,7vw,50px);margin-top:24px}.invoiceflow-auth .hero-desc{font-size:15px;margin-top:17px;max-width:550px}.invoiceflow-auth .analytics,.invoiceflow-auth .hero-footer{display:none}.invoiceflow-auth .auth-form{margin:0 auto;width:min(540px,90%);min-height:0;padding:40px 0 35px;justify-content:flex-start}.invoiceflow-auth h1{font-size:46px}.invoiceflow-auth .subtitle{font-size:17px;margin-bottom:35px}.invoiceflow-auth .legal{margin-top:48px;white-space:normal;line-height:1.8}}
+@media(max-width:490px){.invoiceflow-auth .auth-form{width:88%;padding-top:31px}.invoiceflow-auth h1{font-size:39px}.invoiceflow-auth .subtitle{margin-bottom:28px}.invoiceflow-auth .field{margin-bottom:19px}.invoiceflow-auth .field .name{font-size:15px}.invoiceflow-auth .input-shell{height:54px}.invoiceflow-auth .forgot{font-size:14px;margin-bottom:24px}.invoiceflow-auth .primary-btn{height:56px;font-size:17px}.invoiceflow-auth .or{font-size:13px;margin:28px 0 21px}.invoiceflow-auth .google-btn{height:56px;font-size:16px}.invoiceflow-auth .signup{font-size:14px;margin-top:31px}.invoiceflow-auth .legal{font-size:11px;margin-top:42px}}
+
+/* Functional controls, preserving the approved sign-in design. */
+.invoiceflow-auth .field[hidden], .invoiceflow-auth [hidden] {display:none!important;}
+.invoiceflow-auth .forgot {border:0;background:transparent;cursor:pointer;margin-left:auto;padding:0;font-family:inherit;}
+.invoiceflow-auth .signup button {background:transparent;border:0;color:#006e4b;font-size:inherit;font-family:inherit;font-weight:750;cursor:pointer;padding:0;}
+.invoiceflow-auth .primary-btn,.invoiceflow-auth .google-btn,.invoiceflow-auth .input-shell .eye {cursor:pointer;}
+.invoiceflow-auth .primary-btn:hover {filter:brightness(1.08);}
+.invoiceflow-auth .google-btn:hover {border-color:#008f60;background:#f6fcf9;}
+.invoiceflow-auth .input-shell .eye:hover {color:#087f55;}
+.invoiceflow-auth #if-auth-notice {margin:0 0 18px;padding:11px 13px;border-radius:9px;font-size:14px;line-height:1.45;color:#74501b;background:#fff5de;border:1px solid #eddbb5;}
+.invoiceflow-auth #if-auth-notice.ok {color:#075b3e;background:#e8f8ef;border-color:#c5e7d1;}
+.invoiceflow-auth .if-success-icon {display:grid;place-items:center;width:66px;height:66px;border-radius:18px;background:#dff9ea;color:#057951;font-size:34px;margin:0 0 22px;}
+.invoiceflow-auth .if-success-email {font-size:18px;font-weight:700;border:1px solid #d4e0da;border-radius:12px;background:#fff;padding:18px;overflow-wrap:anywhere;}
+.invoiceflow-auth .if-success-note {font-size:15px;line-height:1.6;color:#475569;margin:26px 0;}
+.invoiceflow-auth .auth-form form {margin:0;padding:0;}
+@media(max-width:490px){.invoiceflow-auth #if-auth-notice{font-size:13px;}}

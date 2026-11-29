@@ -1,0 +1,91 @@
+
+
+
+
+<style>
+.if-kpi {
+    background: #FFFFFF;
+    border: 1px solid #E2E8EE;
+    border-radius: 14px;
+    padding: 22px;
+    min-height: 125px;
+    box-shadow: 0 3px 12px rgba(20, 40, 50, 0.04);
+}
+
+.if-kpi--primary {
+    background: linear-gradient(125deg, #103F36, #176B55);
+    border-color: transparent;
+}
+
+.if-kpi-label {
+    color: #627484;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.if-kpi-value {
+    color: #152B39;
+    font-size: 29px;
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+.if-kpi--primary .if-kpi-label {
+    color: #C8EAE0;
+}
+
+.if-kpi--primary .if-kpi-value {
+    color: #FFFFFF;
+}
+.if-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0 6px;
+}
+
+.if-logo {
+    background: #168D70;
+    color: white;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 22px;
+}
+
+.if-brand-name {
+    font-size: 23px;
+    font-weight: 750;
+    color: #FFFFFF;
+}
+
+.if-brand-description {
+    color: #AABCCA;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.if-hero {
+    background: linear-gradient(110deg, #173B39, #126A58);
+    border-radius: 18px;
+    padding: 28px 32px;
+    color: white;
+    margin-bottom: 24px;
+}
+
+.if-hero-title {
+    font-size: 30px;
+    font-weight: 750;
+    margin-bottom: 8px;
+}
+
+.if-hero-description {
+    font-size: 14px;
+    color: #DAF5EA;
+}
+</style>
