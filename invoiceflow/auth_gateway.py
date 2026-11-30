@@ -157,6 +157,54 @@ def prepare_auth() -> bool:
         st.session_state.pop('if_message_type', None)
         st.session_state.pop('if_redirect_url', None)
     return user is not None
+    
+
+
+def get_google_oauth_url():
+    """Create and cache a temporary Google OAuth URL."""
+    cached = st.session_state.get("if_google_oauth_link")
+
+    if cached and cached["expires_at"] > time.monotonic():
+        return cached["url"]
+
+    if cached:
+        pending_flows().discard(cached["flow_id"])
+        st.session_state.pop("if_google_oauth_link", None)
+
+    flow = None
+    try:
+        config = st.secrets["supabase"]
+        oauth_client = create_client(
+            str(config["url"]),
+            str(config["publishable_key"]),
+            options=ClientOptions(flow_type="pkce"),
+        )
+
+        flow = pending_flows().remember(oauth_client)
+
+        response = oauth_client.auth.sign_in_with_oauth({
+            "provider": "google",
+            "options": {
+                "redirect_to": f"{app_redirect_url()}?if_flow={flow}"
+            },
+        })
+
+        if not response.url:
+            raise ValueError("Missing Google OAuth URL")
+
+        st.session_state["if_google_oauth_link"] = {
+            "url": response.url,
+            "flow_id": flow,
+            "expires_at": time.monotonic() + 2700,
+        }
+
+        return response.url
+
+    except Exception:
+        if flow:
+            pending_flows().discard(flow)
+        return ""
+
 
 
 def render_auth():
@@ -170,19 +218,17 @@ def render_auth():
       html, body {overflow-x:hidden!important;}
     </style>""")
     
-    google_login_url = st.session_state.get("if_redirect_url")
 
-    if google_login_url:
-        st.info("Google sign-in is ready. Open it in a new tab.")
-        st.link_button(
-            "Open Google sign-in in new tab",
-            google_login_url,
-            type="primary",
-            use_container_width=True,
-        )
-
+    
     client = get_client()
     user = st.session_state.get("if_auth_user")
+
+    google_auth_url = (
+        get_google_oauth_url()
+        if user is None and not st.session_state.get("if_reset_mode")
+        else ""
+    )
+
 
     register = st.components.v2.component(
         "invoiceflow_auth_live",
@@ -200,7 +246,8 @@ def render_auth():
             "view": st.session_state.get("if_view", "signin"),
             "message": st.session_state.get("if_message", ""),
             "message_type": st.session_state.get("if_message_type", "ok"),
-            "redirect_url": "",
+            "google_auth_url": google_auth_url,
+
 
         },
         on_action_change=lambda: None,
