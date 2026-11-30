@@ -11,7 +11,7 @@ export default function({parentElement, data, setTriggerValue}) {
   const confirmField = q('#if-confirm-field');
   const forgot = q('#if-forgot');
   const or = q('#if-or');
-  const google = q('#if-google');
+  let google = q('#if-google');
   const signupCaption = q('#if-switch-caption');
   const toggle = q('#if-switch');
   const button = q('#if-submit');
@@ -90,7 +90,32 @@ export default function({parentElement, data, setTriggerValue}) {
     password.type = password.type === 'password' ? 'text' : 'password';
     q('#if-toggle-password').setAttribute('aria-label', password.type === 'password' ? 'Show password' : 'Hide password');
   };
-  google.onclick = () => setTriggerValue('action', {kind:'google'});
+  
+  if (data?.google_auth_url) {
+    const googleLink = document.createElement('a');
+
+    googleLink.id = google.id;
+    googleLink.className = google.className;
+    googleLink.innerHTML = google.innerHTML;
+
+    googleLink.href = data.google_auth_url;
+    googleLink.target = '_blank';
+    googleLink.rel = 'noopener noreferrer';
+
+    googleLink.style.textDecoration = 'none';
+    googleLink.style.boxSizing = 'border-box';
+
+    google.replaceWith(googleLink);
+    google = googleLink;
+  } else {
+    google.onclick = () => {
+      notice.hidden = false;
+      notice.classList.remove('ok');
+      notice.textContent =
+        'Google sign-in is temporarily unavailable.';
+    };
+  }
+
   form.onsubmit = (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
