@@ -169,8 +169,21 @@ def render_auth():
       [data-testid="stVerticalBlock"] {gap:0!important;}
       html, body {overflow-x:hidden!important;}
     </style>""")
+    
+    google_login_url = st.session_state.get("if_redirect_url")
+
+    if google_login_url:
+        st.info("Google sign-in is ready. Open it in a new tab.")
+        st.link_button(
+            "Open Google sign-in in new tab",
+            google_login_url,
+            type="primary",
+            use_container_width=True,
+        )
+
     client = get_client()
     user = st.session_state.get("if_auth_user")
+
     register = st.components.v2.component(
         "invoiceflow_auth_live",
         html=AUTH_HTML,
@@ -187,7 +200,8 @@ def render_auth():
             "view": st.session_state.get("if_view", "signin"),
             "message": st.session_state.get("if_message", ""),
             "message_type": st.session_state.get("if_message_type", "ok"),
-            "redirect_url": st.session_state.get("if_redirect_url", ""),
+            "redirect_url": "",
+
         },
         on_action_change=lambda: None,
     )
