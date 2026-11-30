@@ -20,7 +20,32 @@ export default function({parentElement, data, setTriggerValue}) {
   const success = q('#if-auth-success');
 
   if (data && data.redirect_url) {
-    window.location.assign(data.redirect_url);
+    const authLink = document.createElement('a');
+
+    authLink.href = data.redirect_url;
+    authLink.target = '_top';
+    authLink.rel = 'noopener noreferrer';
+    authLink.textContent = 'Open Google sign-in';
+
+    authLink.style.cssText = [
+      'display:flex',
+      'align-items:center',
+      'justify-content:center',
+      'width:100%',
+      'min-height:54px',
+      'background:#087f5b',
+      'color:white',
+      'border-radius:12px',
+      'text-decoration:none',
+      'font-size:16px',
+      'font-weight:700'
+    ].join(';');
+
+    google.replaceWith(authLink);
+
+    notice.hidden = false;
+    notice.textContent = 'Click Open Google sign-in to continue.';
+    notice.classList.add('ok');
     return;
   }
 
